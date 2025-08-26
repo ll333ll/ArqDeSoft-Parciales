@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Rionegro Flights{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div id="branding">
+            <h1><a href="{% url 'home' %}">Rionegro Flights</a></h1>
+        </div>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'list_flights' %}">Listar Vuelos</a></li>
+            <li><a href="{% url 'register_flight' %}">Registrar Vuelo</a></li>
+            <li><a href="{% url 'flight_stats' %}">Estadísticas</a></li>
+            <li><a href="{% url 'info' %}">Información</a></li>
+            <li><a href="{% url 'simulator' %}">Simulador</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}">Registrarse</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>Rionegro Flights &copy; 2025</p>
+    </footer>
+</body>
+</html>

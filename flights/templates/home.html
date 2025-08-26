@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1 class="card-header">Bienvenido a la gestión de vuelos de Rionegro</h1>
+        <p>Seleccione una opción para comenzar:</p>
+        <div class="flex-container">
+            <div class="flex-item card">
+                <h2 class="card-header">Registrar Vuelos</h2>
+                <p>Registre nuevos vuelos en el sistema.</p>
+                <a href="{% url 'register_flight' %}" class="btn">Ir a Registrar Vuelo</a>
+            </div>
+            <div class="flex-item card">
+                <h2 class="card-header">Listar Vuelos</h2>
+                <p>Consulte la lista de todos los vuelos registrados.</p>
+                <a href="{% url 'list_flights' %}" class="btn">Ir a Listar Vuelos</a>
+            </div>
+            <div class="flex-item card">
+                <h2 class="card-header">Estadísticas de Vuelos</h2>
+                <p>Vea las estadísticas de vuelos nacionales e internacionales.</p>
+                <a href="{% url 'flight_stats' %}" class="btn">Ir a Estadísticas</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

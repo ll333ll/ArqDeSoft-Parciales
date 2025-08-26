@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Vuelos{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1 class="card-header">Listado de Vuelos</h1>
+        <table class="table flight-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Precio</th>
+                    <th>Imagen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td>{{ flight.id }}</td>
+                    {% if flight.tipo == 'Internacional' %}
+                        <td><b>{{ flight.nombre }}</b></td>
+                    {% else %}
+                        <td>{{ flight.nombre }}</td>
+                    {% endif %}
+                    <td>{{ flight.tipo }}</td>
+                    {% if flight.tipo == 'Nacional' %}
+                        <td class="price-national">{{ flight.precio }}</td>
+                    {% else %}
+                        <td>{{ flight.precio }}</td>
+                    {% endif %}
+                    <td>
+                        {% if flight.imagen %}
+                            <img src="{{ flight.imagen.url }}" alt="{{ flight.nombre }}" width="50" height="50">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

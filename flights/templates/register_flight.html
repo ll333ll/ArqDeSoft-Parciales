@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Vuelo{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1 class="card-header">Registrar Vuelo</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.nombre.id_for_label }}">Nombre:</label>
+                {{ form.nombre }}
+            </div>
+            <div class="form-group">
+                <label for="{{ form.tipo.id_for_label }}">Tipo:</label>
+                <select name="{{ form.tipo.name }}" id="{{ form.tipo.id_for_label }}" class="form-control">
+                    {% for value, text in form.tipo.field.choices %}
+                        <option value="{{ value }}" {% if form.tipo.value == value %}selected{% endif %}>{{ text }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="{{ form.precio.id_for_label }}">Precio:</label>
+                {{ form.precio }}
+            </div>
+            <div class="form-group">
+                <label for="{{ form.imagen.id_for_label }}">Imagen:</label>
+                {{ form.imagen }}
+            </div>
+            <button type="submit" class="btn">Registrar</button>
+        </form>
+    </div>
+{% endblock %}

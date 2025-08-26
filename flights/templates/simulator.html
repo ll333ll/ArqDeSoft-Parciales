@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Simulador de Vuelos{% endblock %}
+
+{% block content %}
+    <h1>Simulador de Vuelos</h1>
+    <div class="flight-simulator">
+        <div class="flight-board">
+            <div class="arrivals">
+                <h2>Llegadas</h2>
+                {% for flight in flights %}
+                    {% if flight.status == 'Arrived' or flight.status == 'On Time' %}
+                        <div class="flight-card">
+                            <p class="flight-number">{{ flight.nombre }}</p>
+                            <p>Tipo: {{ flight.tipo }}</p>
+                            <p>Precio: {{ flight.precio }}</p>
+                            <p class="status">Estado: {{ flight.status }}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="departures">
+                <h2>Salidas</h2>
+                {% for flight in flights %}
+                    {% if flight.status == 'Departed' or flight.status == 'Delayed' %}
+                        <div class="flight-card">
+                            <p class="flight-number">{{ flight.nombre }}</p>
+                            <p>Tipo: {{ flight.tipo }}</p>
+                            <p>Precio: {{ flight.precio }}</p>
+                            <p class="status">Estado: {{ flight.status }}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
